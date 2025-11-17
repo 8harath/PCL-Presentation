@@ -12,31 +12,27 @@ const ProgressIndicator = ({
   onSlideClick,
 }: ProgressIndicatorProps) => {
   return (
-    <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-4">
-      {/* Slide counter */}
-      <div className="bg-gradient-to-r from-purple-600/80 to-blue-600/80
-                      backdrop-blur-sm px-6 py-3 rounded-full
-                      font-rajdhani font-bold text-white text-lg
-                      shadow-lg">
-        Slide {currentSlide} / {totalSlides}
-      </div>
-
-      {/* Progress dots */}
-      <div className="flex gap-2 bg-slate-900/80 backdrop-blur-sm px-4 py-3 rounded-full">
+    <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
+      {/* Progress dots with Neo-brutalism style */}
+      <div className="flex gap-3 bg-white border-4 border-black px-6 py-4 shadow-brutal">
         {Array.from({ length: totalSlides }, (_, i) => i + 1).map((slideNum) => (
           <motion.button
             key={slideNum}
             onClick={() => onSlideClick(slideNum)}
-            whileHover={{ scale: 1.3 }}
+            whileHover={{ scale: 1.2, y: -2 }}
             whileTap={{ scale: 0.9 }}
             className={`
-              w-3 h-3 rounded-full transition-all duration-300
+              w-4 h-4 border-3 border-black transition-all duration-200
               ${
                 slideNum === currentSlide
-                  ? 'bg-gradient-to-r from-purple-500 to-blue-500 w-8'
-                  : 'bg-gray-600 hover:bg-gray-400'
+                  ? 'bg-black w-10'
+                  : 'bg-white hover:bg-brutal-light-gray'
               }
             `}
+            style={{
+              borderWidth: '3px',
+              borderColor: '#000000'
+            }}
             aria-label={`Go to slide ${slideNum}`}
           />
         ))}

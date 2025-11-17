@@ -1,20 +1,18 @@
 import { motion } from 'framer-motion';
-import { Calendar, CheckCircle2, Target, Book } from 'lucide-react';
+import { Calendar, CheckCircle2, Target, Book, Circle } from 'lucide-react';
 import SlideContainer from '../components/SlideContainer';
-import GlowingCard from '../components/GlowingCard';
 
 const Slide13 = () => {
   return (
     <SlideContainer slideNumber={13}>
-      <div className="w-full max-w-6xl mx-auto">
+      <div className="w-full max-w-6xl mx-auto px-8">
         {/* Title */}
         <motion.h2
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-orbitron text-5xl font-bold text-center mb-12
-                     bg-gradient-to-r from-purple-400 to-pink-400
-                     bg-clip-text text-transparent"
+          transition={{ duration: 0.6, type: "spring", bounce: 0.3 }}
+          className="font-space text-5xl font-black text-center mb-12 uppercase
+                     text-black brutal-heading"
         >
           Publication Roadmap
         </motion.h2>
@@ -22,99 +20,109 @@ const Slide13 = () => {
         {/* Timeline */}
         <div className="space-y-8">
           {/* Phase 1 */}
-          <GlowingCard delay={0.3} glowColor="green">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, type: "spring", bounce: 0.4 }}
+            className="brutal-card bg-white p-6"
+          >
             <div className="flex items-start gap-6">
               <div className="flex flex-col items-center">
-                <div className="w-16 h-16 rounded-full bg-green-600/20 border-2 border-green-500/50
-                               flex items-center justify-center">
-                  <Calendar size={32} className="text-green-400" />
+                <div className="w-16 h-16 border-4 border-black bg-black
+                               flex items-center justify-center shadow-brutal">
+                  <Calendar size={32} strokeWidth={2.5} className="text-white" />
                 </div>
-                <div className="w-1 h-24 bg-gradient-to-b from-green-500 to-blue-500 mt-4" />
+                <div className="w-1 h-24 bg-black mt-4" />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="font-orbitron text-sm bg-green-600/20 text-green-400
-                                 px-3 py-1 rounded-full">
+                  <span className="font-mono text-xs bg-black text-white
+                                 px-3 py-1 border-2 border-black font-bold">
                     PHASE 1
                   </span>
-                  <h3 className="font-rajdhani text-3xl font-bold text-green-300">
+                  <h3 className="font-space text-2xl font-bold text-black uppercase">
                     CURRENT → Q1 2026
                   </h3>
                 </div>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="text-green-400 flex-shrink-0 mt-1" size={20} />
-                    <span className="text-gray-300 text-lg">
+                    <CheckCircle2 className="text-black flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                    <span className="text-black text-base font-inter">
                       Review paper submitted to UGC CARE journals
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 border-2 border-yellow-400 rounded-full flex-shrink-0 mt-1 animate-pulse" />
-                    <span className="text-gray-300 text-lg">
+                    <Circle className="text-black flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                    <span className="text-black text-base font-inter">
                       Awaiting peer review feedback
                     </span>
                   </li>
                 </ul>
               </div>
             </div>
-          </GlowingCard>
+          </motion.div>
 
           {/* Phase 2 */}
-          <GlowingCard delay={0.5} glowColor="blue">
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.5, type: "spring", bounce: 0.4 }}
+            className="brutal-card bg-black p-6"
+          >
             <div className="flex items-start gap-6">
-              <div className="w-16 h-16 rounded-full bg-blue-600/20 border-2 border-blue-500/50
-                             flex items-center justify-center flex-shrink-0">
-                <Target size={32} className="text-blue-400" />
+              <div className="w-16 h-16 border-4 border-white bg-white
+                             flex items-center justify-center flex-shrink-0 shadow-brutal">
+                <Target size={32} strokeWidth={2.5} className="text-black" />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="font-orbitron text-sm bg-blue-600/20 text-blue-400
-                                 px-3 py-1 rounded-full">
+                  <span className="font-mono text-xs bg-white text-black
+                                 px-3 py-1 border-2 border-white font-bold">
                     PHASE 2
                   </span>
-                  <h3 className="font-rajdhani text-3xl font-bold text-blue-300">
+                  <h3 className="font-space text-2xl font-bold text-white uppercase">
                     Q1 → Q2 2026
                   </h3>
                 </div>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3">
-                    <Target className="text-blue-400 flex-shrink-0 mt-1" size={20} />
-                    <span className="text-gray-300 text-lg">
+                    <Target className="text-white flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                    <span className="text-white text-base font-inter">
                       Complete research paper (final 10-20%)
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Target className="text-cyan-400 flex-shrink-0 mt-1" size={20} />
-                    <span className="text-gray-300 text-lg">
+                    <Target className="text-white flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                    <span className="text-white text-base font-inter">
                       Target: IEEE/ACM conferences
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Target className="text-purple-400 flex-shrink-0 mt-1" size={20} />
-                    <span className="text-gray-300 text-lg">
+                    <Target className="text-white flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                    <span className="text-white text-base font-inter">
                       Explore Springer journal submissions
                     </span>
                   </li>
                 </ul>
               </div>
             </div>
-          </GlowingCard>
+          </motion.div>
         </div>
 
         {/* Journal Logos */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
+          transition={{ duration: 0.6, delay: 0.8, type: "spring", bounce: 0.3 }}
           className="mt-8 flex items-center justify-center gap-6
-                     bg-slate-800/50 border border-purple-500/30 rounded-lg px-8 py-4"
+                     bg-white border-4 border-black px-8 py-4 shadow-brutal"
         >
-          <Book className="text-purple-400" size={32} />
-          <span className="font-rajdhani text-xl text-purple-300 font-bold">IEEE</span>
-          <span className="text-gray-500">•</span>
-          <span className="font-rajdhani text-xl text-blue-300 font-bold">ACM</span>
-          <span className="text-gray-500">•</span>
-          <span className="font-rajdhani text-xl text-cyan-300 font-bold">Springer</span>
+          <Book className="text-black" strokeWidth={2.5} size={32} />
+          <span className="font-space text-lg text-black font-bold uppercase">IEEE</span>
+          <span className="text-black font-black">•</span>
+          <span className="font-space text-lg text-black font-bold uppercase">ACM</span>
+          <span className="text-black font-black">•</span>
+          <span className="font-space text-lg text-black font-bold uppercase">Springer</span>
         </motion.div>
       </div>
     </SlideContainer>

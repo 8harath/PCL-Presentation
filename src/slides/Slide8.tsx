@@ -1,20 +1,18 @@
 import { motion } from 'framer-motion';
-import { Users, Clock, Lock, ArrowRight } from 'lucide-react';
+import { Users, Clock, Lock, ArrowRight, X, Check } from 'lucide-react';
 import SlideContainer from '../components/SlideContainer';
-import GlowingCard from '../components/GlowingCard';
 
 const Slide8 = () => {
   return (
     <SlideContainer slideNumber={8}>
-      <div className="w-full max-w-6xl mx-auto">
+      <div className="w-full max-w-6xl mx-auto px-8">
         {/* Title */}
         <motion.h2
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-orbitron text-5xl font-bold text-center mb-4
-                     bg-gradient-to-r from-blue-400 to-purple-400
-                     bg-clip-text text-transparent"
+          transition={{ duration: 0.6, type: "spring", bounce: 0.3 }}
+          className="font-space text-5xl font-black text-center mb-4 uppercase
+                     text-black brutal-heading"
         >
           Key Finding #2
         </motion.h2>
@@ -22,85 +20,100 @@ const Slide8 = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="font-rajdhani text-3xl text-center text-cyan-400 mb-12"
+          className="font-mono text-2xl text-center text-black mb-12 uppercase font-bold"
         >
           EIP-4907: Enabling True NFT Rentals
         </motion.p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           {/* Problem with DeFi Lending */}
-          <GlowingCard delay={0.3} glowColor="purple">
-            <h3 className="font-rajdhani text-2xl font-bold text-red-300 mb-6 flex items-center gap-3">
-              <X className="text-red-400" size={28} />
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, type: "spring", bounce: 0.4 }}
+            className="brutal-card bg-white p-6"
+          >
+            <h3 className="font-space text-xl font-bold text-black mb-6 flex items-center gap-3 uppercase">
+              <X className="text-black" strokeWidth={3} size={28} />
               Problem with DeFi Lending
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-red-600/20 flex items-center justify-center flex-shrink-0 mt-1">
-                  ⛓️
+                <div className="w-6 h-6 border-2 border-black bg-black flex items-center justify-center flex-shrink-0 mt-1">
+                  <X size={14} strokeWidth={3} className="text-white" />
                 </div>
-                <span className="text-gray-300 text-lg">Assets locked in escrow</span>
+                <span className="text-black text-base font-inter">Assets locked in escrow</span>
               </li>
               <li className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-red-600/20 flex items-center justify-center flex-shrink-0 mt-1">
-                  ❌
+                <div className="w-6 h-6 border-2 border-black bg-black flex items-center justify-center flex-shrink-0 mt-1">
+                  <X size={14} strokeWidth={3} className="text-white" />
                 </div>
-                <span className="text-gray-300 text-lg">Cannot use during loan period</span>
+                <span className="text-black text-base font-inter">Cannot use during loan period</span>
               </li>
             </ul>
-          </GlowingCard>
+          </motion.div>
 
           {/* EIP-4907 Solution */}
-          <GlowingCard delay={0.5} glowColor="green">
-            <h3 className="font-rajdhani text-2xl font-bold text-green-300 mb-6 flex items-center gap-3">
-              <Check className="text-green-400" size={28} />
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.5, type: "spring", bounce: 0.4 }}
+            className="brutal-card bg-black p-6"
+          >
+            <h3 className="font-space text-xl font-bold text-white mb-6 flex items-center gap-3 uppercase">
+              <Check className="text-white" strokeWidth={3} size={28} />
               EIP-4907 Solution
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <Users className="text-blue-400 flex-shrink-0 mt-1" size={20} />
-                <span className="text-gray-300 text-lg">Dual roles: Owner + User 👥</span>
+                <Users className="text-white flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                <span className="text-white text-base font-inter">Dual roles: Owner + User</span>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="text-cyan-400 flex-shrink-0 mt-1" size={20} />
-                <span className="text-gray-300 text-lg">Temporary delegation ⏱️</span>
+                <Clock className="text-white flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                <span className="text-white text-base font-inter">Temporary delegation</span>
               </li>
               <li className="flex items-start gap-3">
-                <Check className="text-green-400 flex-shrink-0 mt-1" size={20} />
-                <span className="text-gray-300 text-lg">Automatic expiration ✅</span>
+                <Check className="text-white flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                <span className="text-white text-base font-inter">Automatic expiration</span>
               </li>
               <li className="flex items-start gap-3">
-                <Lock className="text-purple-400 flex-shrink-0 mt-1" size={20} />
-                <span className="text-gray-300 text-lg">Asset never leaves owner's wallet 🔒</span>
+                <Lock className="text-white flex-shrink-0 mt-1" strokeWidth={2.5} size={20} />
+                <span className="text-white text-base font-inter">Asset never leaves owner wallet</span>
               </li>
             </ul>
-          </GlowingCard>
+          </motion.div>
         </div>
 
         {/* Flow Diagram */}
-        <GlowingCard delay={0.7} glowColor="cyan">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7, type: "spring", bounce: 0.3 }}
+          className="brutal-card bg-white p-8"
+        >
           <div className="flex items-center justify-around py-6">
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.9 }}
+              transition={{ duration: 0.5, delay: 0.9, type: "spring", bounce: 0.4 }}
               className="text-center"
             >
-              <div className="w-24 h-24 rounded-full bg-blue-600/20 border-2 border-blue-500/50
-                             flex items-center justify-center mb-3 mx-auto">
-                <Users size={40} className="text-blue-400" />
+              <div className="w-24 h-24 border-4 border-black bg-white
+                             flex items-center justify-center mb-3 mx-auto shadow-brutal">
+                <Users size={40} strokeWidth={2.5} className="text-black" />
               </div>
-              <p className="font-rajdhani text-lg text-blue-300 font-bold">Owner</p>
+              <p className="font-space text-base text-black font-bold uppercase">Owner</p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 1.1 }}
+              transition={{ duration: 0.5, delay: 1.1, type: "spring", bounce: 0.4 }}
               className="flex flex-col items-center"
             >
-              <ArrowRight size={40} className="text-cyan-400 mb-2" />
-              <span className="font-mono text-sm text-cyan-300 bg-slate-800 px-3 py-1 rounded">
+              <ArrowRight size={40} strokeWidth={3} className="text-black mb-2" />
+              <span className="font-mono text-sm text-white bg-black border-4 border-black px-3 py-1">
                 setUser()
               </span>
             </motion.div>
@@ -108,23 +121,20 @@ const Slide8 = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 1.3 }}
+              transition={{ duration: 0.5, delay: 1.3, type: "spring", bounce: 0.4 }}
               className="text-center"
             >
-              <div className="w-24 h-24 rounded-full bg-purple-600/20 border-2 border-purple-500/50
-                             flex items-center justify-center mb-3 mx-auto">
-                <Users size={40} className="text-purple-400" />
+              <div className="w-24 h-24 border-4 border-black bg-black
+                             flex items-center justify-center mb-3 mx-auto shadow-brutal">
+                <Users size={40} strokeWidth={2.5} className="text-white" />
               </div>
-              <p className="font-rajdhani text-lg text-purple-300 font-bold">Renter</p>
+              <p className="font-space text-base text-black font-bold uppercase">Renter</p>
             </motion.div>
           </div>
-        </GlowingCard>
+        </motion.div>
       </div>
     </SlideContainer>
   );
 };
-
-// Missing imports
-import { Check, X } from 'lucide-react';
 
 export default Slide8;

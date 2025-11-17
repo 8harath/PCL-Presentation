@@ -96,9 +96,18 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-dark-navy overflow-hidden relative">
+    <div className="min-h-screen bg-white overflow-hidden relative">
       {/* Background */}
       <ParticleBackground />
+
+      {/* Slide Counter - Top Right */}
+      <div className="fixed top-8 right-8 z-50">
+        <div className="brutal-card px-6 py-3 bg-black">
+          <span className="font-mono text-2xl font-bold text-white tracking-wider">
+            {String(currentSlide).padStart(2, '0')} / {String(TOTAL_SLIDES).padStart(2, '0')}
+          </span>
+        </div>
+      </div>
 
       {/* Main Content */}
       <main className="relative z-10 w-full h-screen flex items-center justify-center">

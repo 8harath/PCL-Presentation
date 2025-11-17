@@ -7,16 +7,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        'deep-purple': '#7C3AED',
-        'electric-blue': '#3B82F6',
-        'neon-cyan': '#06B6D4',
-        'gaming-green': '#10B981',
-        'dark-navy': '#0F172A',
+        'brutal-black': '#000000',
+        'brutal-white': '#FFFFFF',
+        'brutal-gray': '#808080',
+        'brutal-light-gray': '#D3D3D3',
+        'brutal-dark-gray': '#404040',
       },
       fontFamily: {
-        'orbitron': ['Orbitron', 'sans-serif'],
-        'rajdhani': ['Rajdhani', 'sans-serif'],
+        'space': ['Space Grotesk', 'sans-serif'],
+        'mono': ['Space Mono', 'monospace'],
         'inter': ['Inter', 'sans-serif'],
+      },
+      boxShadow: {
+        'brutal': '8px 8px 0px 0px #000000',
+        'brutal-lg': '12px 12px 0px 0px #000000',
+        'brutal-white': '8px 8px 0px 0px #FFFFFF',
+        'brutal-white-lg': '12px 12px 0px 0px #FFFFFF',
       },
     },
   },

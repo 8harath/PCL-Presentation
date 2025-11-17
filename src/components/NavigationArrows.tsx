@@ -22,17 +22,17 @@ const NavigationArrows = ({
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ x: -4, y: -4 }}
+          whileTap={{ x: 0, y: 0 }}
           onClick={onPrevious}
           className="fixed left-8 top-1/2 -translate-y-1/2 z-50
-                     bg-gradient-to-r from-purple-600 to-blue-600
-                     text-white p-4 rounded-full
-                     shadow-lg hover:shadow-purple-500/50
-                     transition-all duration-300"
+                     bg-white border-4 border-black p-4
+                     transition-all duration-200
+                     hover:shadow-brutal"
+          style={{ boxShadow: '6px 6px 0px 0px #000000' }}
           aria-label="Previous slide"
         >
-          <ChevronLeft size={32} />
+          <ChevronLeft size={32} strokeWidth={3} className="text-black" />
         </motion.button>
       )}
 
@@ -42,17 +42,17 @@ const NavigationArrows = ({
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 20 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ x: -4, y: -4 }}
+          whileTap={{ x: 0, y: 0 }}
           onClick={onNext}
           className="fixed right-8 top-1/2 -translate-y-1/2 z-50
-                     bg-gradient-to-r from-blue-600 to-cyan-600
-                     text-white p-4 rounded-full
-                     shadow-lg hover:shadow-cyan-500/50
-                     transition-all duration-300"
+                     bg-black border-4 border-black p-4
+                     transition-all duration-200
+                     hover:shadow-brutal-white"
+          style={{ boxShadow: '6px 6px 0px 0px #000000' }}
           aria-label="Next slide"
         >
-          <ChevronRight size={32} />
+          <ChevronRight size={32} strokeWidth={3} className="text-white" />
         </motion.button>
       )}
     </>
