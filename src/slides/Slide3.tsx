@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Lock, AlertTriangle, User, Ban } from 'lucide-react';
 import SlideContainer from '../components/SlideContainer';
-import GlowingCard from '../components/GlowingCard';
 
 const Slide3 = () => {
   const problems = [
@@ -9,39 +8,34 @@ const Slide3 = () => {
       icon: Lock,
       title: 'No True Ownership',
       description: 'Players hold revocable licenses, not assets',
-      color: 'red',
     },
     {
       icon: AlertTriangle,
       title: 'Single Point of Failure',
       description: 'Vulnerable to hacks and shutdowns',
-      color: 'orange',
     },
     {
       icon: User,
       title: 'Developer Control',
       description: 'Unilateral asset manipulation',
-      color: 'yellow',
     },
     {
       icon: Ban,
       title: 'No Secondary Markets',
       description: 'Assets trapped in walled gardens',
-      color: 'red',
     },
   ];
 
   return (
     <SlideContainer slideNumber={3}>
-      <div className="w-full max-w-6xl mx-auto">
+      <div className="w-full max-w-6xl mx-auto px-8">
         {/* Title */}
         <motion.h2
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-orbitron text-5xl font-bold text-center mb-4
-                     bg-gradient-to-r from-red-400 to-orange-400
-                     bg-clip-text text-transparent"
+          transition={{ duration: 0.6, type: "spring", bounce: 0.3 }}
+          className="font-space text-5xl font-black text-center mb-4 uppercase
+                     text-black brutal-heading"
         >
           The Challenge
         </motion.h2>
@@ -49,7 +43,7 @@ const Slide3 = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="font-rajdhani text-2xl text-center text-gray-400 mb-12"
+          className="font-mono text-xl text-center text-black mb-12 uppercase font-bold"
         >
           Centralized Gaming Economies
         </motion.p>
@@ -57,20 +51,25 @@ const Slide3 = () => {
         {/* 4-card grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {problems.map((problem, index) => (
-            <GlowingCard key={index} delay={0.2 + index * 0.1} glowColor="purple">
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 + index * 0.1, type: "spring", bounce: 0.4 }}
+              className="brutal-card bg-white p-6 brutal-card-hover"
+            >
               <div className="flex flex-col items-center text-center">
-                <div className="w-16 h-16 rounded-full bg-red-600/20 flex items-center justify-center mb-4
-                               border-2 border-red-500/50">
-                  <problem.icon size={32} className="text-red-400" />
+                <div className="w-16 h-16 border-4 border-black bg-black flex items-center justify-center mb-4">
+                  <problem.icon size={32} strokeWidth={2.5} className="text-white" />
                 </div>
-                <h3 className="font-rajdhani text-2xl font-bold text-red-300 mb-3">
-                  🔒 {problem.title}
+                <h3 className="font-space text-lg font-bold text-black mb-3 uppercase">
+                  {problem.title}
                 </h3>
-                <p className="text-gray-300 text-lg">
+                <p className="text-black text-sm font-inter">
                   {problem.description}
                 </p>
               </div>
-            </GlowingCard>
+            </motion.div>
           ))}
         </div>
 
@@ -78,12 +77,12 @@ const Slide3 = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
+          transition={{ duration: 0.6, delay: 0.8, type: "spring", bounce: 0.3 }}
           className="mt-8 flex items-center justify-center gap-3
-                     bg-red-900/20 border border-red-500/30 rounded-lg px-6 py-3"
+                     bg-black border-4 border-black px-6 py-4 shadow-brutal"
         >
-          <AlertTriangle className="text-red-400" size={24} />
-          <span className="font-rajdhani text-lg text-red-300">
+          <AlertTriangle strokeWidth={2.5} className="text-white flex-shrink-0" size={28} />
+          <span className="font-inter text-base text-white font-bold">
             Traditional gaming models limit player autonomy and asset control
           </span>
         </motion.div>
