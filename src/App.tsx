@@ -1,7 +1,4 @@
 import { useState, useEffect } from 'react';
-import ParticleBackground from './components/ParticleBackground';
-import NavigationArrows from './components/NavigationArrows';
-import ProgressIndicator from './components/ProgressIndicator';
 import Slide1 from './slides/Slide1';
 import Slide2 from './slides/Slide2';
 import Slide3 from './slides/Slide3';
@@ -26,7 +23,7 @@ function App() {
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') {
+      if (e.key === 'ArrowRight') {
         e.preventDefault();
         nextSlide();
       } else if (e.key === 'ArrowLeft') {
@@ -48,12 +45,6 @@ function App() {
   const previousSlide = () => {
     if (currentSlide > 1) {
       setCurrentSlide(currentSlide - 1);
-    }
-  };
-
-  const goToSlide = (slideNumber: number) => {
-    if (slideNumber >= 1 && slideNumber <= TOTAL_SLIDES) {
-      setCurrentSlide(slideNumber);
     }
   };
 
@@ -96,37 +87,36 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white overflow-hidden relative">
-      {/* Background */}
-      <ParticleBackground />
-
-      {/* Slide Counter - Top Right */}
-      <div className="fixed top-8 right-8 z-50">
-        <div className="brutal-card px-6 py-3 bg-black">
-          <span className="font-mono text-2xl font-bold text-white tracking-wider">
+    <div className="min-h-screen bg-white text-black">
+      {/* Fixed Header */}
+      <header className="fixed top-0 left-0 right-0 bg-white border-b-4 border-black z-50">
+        <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+          <div className="font-bold text-lg uppercase tracking-tight">
+            BLOCKCHAIN RESEARCH
+          </div>
+          <div className="font-mono font-bold text-lg">
             {String(currentSlide).padStart(2, '0')} / {String(TOTAL_SLIDES).padStart(2, '0')}
-          </span>
+          </div>
         </div>
-      </div>
+      </header>
 
       {/* Main Content */}
-      <main className="relative z-10 w-full h-screen flex items-center justify-center">
-        {renderSlide()}
+      <main className="pt-20 min-h-screen flex items-center justify-center">
+        <div className="w-full max-w-7xl mx-auto px-8 py-12">
+          {renderSlide()}
+        </div>
       </main>
 
-      {/* Navigation */}
-      <NavigationArrows
-        onPrevious={previousSlide}
-        onNext={nextSlide}
-        canGoPrevious={currentSlide > 1}
-        canGoNext={currentSlide < TOTAL_SLIDES}
+      {/* Invisible Navigation Areas */}
+      <div
+        className="fixed left-0 top-0 bottom-0 w-1/4 cursor-pointer z-40"
+        onClick={previousSlide}
+        style={{ opacity: 0 }}
       />
-
-      {/* Progress Indicator */}
-      <ProgressIndicator
-        currentSlide={currentSlide}
-        totalSlides={TOTAL_SLIDES}
-        onSlideClick={goToSlide}
+      <div
+        className="fixed right-0 top-0 bottom-0 w-1/4 cursor-pointer z-40"
+        onClick={nextSlide}
+        style={{ opacity: 0 }}
       />
     </div>
   );
